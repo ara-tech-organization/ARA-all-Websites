@@ -1,0 +1,142 @@
+.role-areas {
+  width: 100%;
+  background: var(--section-light);
+  padding: 120px;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 88px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 64px 24px;
+  }
+
+  @media (max-width: 479px) {
+    padding: 48px 20px;
+  }
+}
+
+.role-areas__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.role-areas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 1023px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 32px;
+  box-sizing: border-box;
+
+  @media (max-width: 479px) {
+    padding: 28px 24px;
+  }
+}
+
+.role-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.role-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.role-card--secondary .role-card__icon {
+  background: var(--brand-secondary-light);
+  color: var(--brand-secondary);
+}
+.role-card--primary .role-card__icon {
+  background: var(--brand-primary-light);
+  color: var(--brand-primary);
+}
+.role-card--tertiary .role-card__icon {
+  background: var(--brand-tertiary-light);
+  color: var(--brand-tertiary);
+}
+.role-card--teal .role-card__icon {
+  background: var(--brand-teal-light);
+  color: var(--brand-teal);
+}
+.role-card--accent .role-card__icon {
+  background: var(--brand-accent-light);
+  color: var(--brand-accent);
+}
+.role-card--warm .role-card__icon {
+  background: var(--brand-warm-light);
+  color: var(--brand-warm);
+}
+
+.role-card__index {
+  color: var(--text-tertiary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.role-card__title {
+  width: 100%;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading-ui);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.11px;
+  text-align: left;
+}
+
+.role-card__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 11px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}

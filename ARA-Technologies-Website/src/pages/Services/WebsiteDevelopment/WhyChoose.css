@@ -1,0 +1,183 @@
+.wd-why {
+  width: 100%;
+  padding: 120px;
+  background: var(--section-light);
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 88px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 64px 24px;
+  }
+}
+
+.wd-why__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wd-why__heading {
+  max-width: 760px;
+  color: var(--text-primary);
+  font-family: var(--font-heading-ui);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 46px;
+  letter-spacing: -0.57px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.48px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.39px;
+  }
+}
+
+.wd-why__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 56px;
+
+  @media (max-width: 1023px) {
+    gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    gap: 16px;
+  }
+}
+
+.wd-why-card {
+  flex: 1 1 calc(25% - 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 32px;
+  background: var(--bg-canvas);
+  border-radius: 10px;
+  outline: 1px solid var(--border-subtle);
+  outline-offset: -1px;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    flex-basis: calc(50% - 10px);
+  }
+
+  @media (max-width: 767px) {
+    flex-basis: 100%;
+  }
+}
+
+.wd-why-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--brand-accent-light);
+  border-radius: 10px;
+  color: var(--brand-accent);
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.wd-why-card__title {
+  color: var(--text-primary);
+  font-family: var(--font-heading-ui);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.11px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.1px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 19px;
+    line-height: 26px;
+    letter-spacing: -0.095px;
+  }
+}
+
+.wd-why-card__desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  text-align: left;
+
+  @media (max-width: 767px) {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}
+
+.wd-why__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 56px;
+
+  @media (max-width: 767px) {
+    padding-top: 40px;
+    width: 100%;
+  }
+}
+
+.wd-why__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    flex: 1 1 auto;
+  }
+}
+
+.wd-why__btn--primary {
+  background: var(--brand-primary);
+  color: var(--text-on-accent);
+}
+
+.wd-why__btn--secondary {
+  color: var(--text-primary);
+  outline: 1px solid var(--border-default);
+  outline-offset: -1px;
+}
+
+.wd-why__btn-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--icon-inverse);
+}

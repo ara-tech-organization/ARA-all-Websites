@@ -1,0 +1,53 @@
+.floating-contact {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  @media (max-width: 1023px) {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  @media (max-width: 767px) {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+.floating-contact__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px -4px rgba(10, 10, 11, 0.16);
+  box-sizing: border-box;
+  transition: transform 0.15s ease;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+.floating-contact__btn--whatsapp {
+  background: var(--brand-whatsapp);
+  color: var(--icon-inverse);
+}
+
+.floating-contact__btn--call {
+  background: var(--bg-canvas);
+  outline: 1px solid var(--border-default);
+  outline-offset: -1px;
+  color: var(--icon-primary);
+}

@@ -1,0 +1,47 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 22px;
+
+  a {
+    color: var(--text-secondary);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--text-primary);
+  }
+
+  span {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+}
+
+.breadcrumb__chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--icon-secondary);
+}
+
+.breadcrumb--dark {
+  a {
+    color: var(--text-inverse-secondary);
+  }
+
+  a:hover {
+    color: var(--text-inverse);
+  }
+
+  span {
+    color: var(--text-inverse);
+  }
+
+  .breadcrumb__chevron {
+    color: var(--text-inverse-secondary);
+  }
+}

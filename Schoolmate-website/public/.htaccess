@@ -1,0 +1,13 @@
+# Apache (Hostinger) SPA fallback for React Router.
+# Real files/directories (assets, api/email.php, favicon, etc.) are served as-is;
+# every other path falls back to index.html so client-side routing can take over.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.html [L]
+</IfModule>

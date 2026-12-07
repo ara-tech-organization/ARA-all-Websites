@@ -1,0 +1,13 @@
+/* Layout/interaction styling lives in ServiceIndex.css (and
+   ServiceSelector.css for the mobile fallback it renders) -- this
+   component just supplies the section wrapper and intro heading. */
+
+/* .section sets overflow-x:hidden globally, which the CSS spec coerces into
+   overflow-y:auto (mismatched axes can't have one stay "visible"). That
+   turns this section into its own scroll container, which breaks
+   position:sticky for the pinned rail+panel in ServiceIndex -- it never
+   pins, it just scrolls off with the rest of the tall track. Opt this
+   section back out since it no longer needs the horizontal clip. */
+.service-map {
+  overflow: visible;
+}

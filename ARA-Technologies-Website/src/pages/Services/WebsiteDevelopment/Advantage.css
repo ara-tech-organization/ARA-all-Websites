@@ -1,0 +1,188 @@
+.wd-advantage {
+  position: relative;
+  width: 100%;
+  padding: 120px;
+  background: var(--section-dark);
+  overflow: hidden;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 88px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 64px 24px;
+  }
+}
+
+.wd-advantage__glow {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.wd-advantage__glow--red {
+  width: 720px;
+  height: 620px;
+  left: -320px;
+  top: -360px;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(225, 35, 42, 0.22) 0%,
+    rgba(225, 35, 42, 0.07) 58%,
+    rgba(225, 35, 42, 0) 100%
+  );
+}
+
+.wd-advantage__glow--blue {
+  width: 640px;
+  height: 540px;
+  right: -260px;
+  top: -60px;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(18, 165, 196, 0.2) 0%,
+    rgba(18, 165, 196, 0.06) 58%,
+    rgba(18, 165, 196, 0) 100%
+  );
+}
+
+.wd-advantage__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wd-advantage__heading {
+  color: var(--text-inverse);
+  font-family: var(--font-heading-ui);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 46px;
+  letter-spacing: -0.57px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.48px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.39px;
+  }
+}
+
+.wd-advantage__subheading {
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding-top: 20px;
+  color: var(--text-inverse-secondary);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+.wd-advantage__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 56px;
+
+  @media (max-width: 1023px) {
+    gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    gap: 16px;
+  }
+}
+
+.wd-advantage-card {
+  flex: 1 1 calc(50% - 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 32px;
+  background: var(--bg-inverse-soft);
+  border-radius: 10px;
+  outline: 1px solid var(--border-inverse);
+  outline-offset: -1px;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    flex-basis: 100%;
+  }
+}
+
+.wd-advantage-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--surface-tile-cyan);
+  border-radius: 10px;
+  outline: 1px solid var(--border-inverse);
+  outline-offset: -1px;
+  color: var(--brand-accent-bright);
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.wd-advantage-card__title {
+  color: var(--text-inverse);
+  font-family: var(--font-heading-ui);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.11px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.1px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 19px;
+    line-height: 26px;
+    letter-spacing: -0.095px;
+  }
+}
+
+.wd-advantage-card__desc {
+  margin: 0;
+  color: var(--text-inverse-secondary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  text-align: left;
+
+  @media (max-width: 767px) {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}

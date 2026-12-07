@@ -1,0 +1,224 @@
+.pd-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  padding: 80px 120px;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 64px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 48px 24px;
+  }
+
+  @media (max-width: 479px) {
+    padding: 40px 20px;
+  }
+}
+
+.pd-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      linear-gradient(var(--text-primary) 1px, transparent 1px),
+      linear-gradient(90deg, var(--text-primary) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -260px;
+    right: -320px;
+    width: 900px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 35, 42, 0.14), transparent 70%);
+
+    @media (max-width: 767px) {
+      width: 420px;
+      height: 340px;
+      top: -140px;
+      right: -160px;
+    }
+  }
+}
+
+.pd-hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pd-hero__title {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0;
+  padding-top: 40px;
+  color: var(--text-primary);
+  font-family: var(--font-heading-ui);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 54px;
+  letter-spacing: -0.96px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -0.76px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.6px;
+  }
+
+  @media (max-width: 479px) {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.pd-hero__intro {
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding-top: 24px;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: left;
+
+  @media (max-width: 767px) {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  @media (max-width: 479px) {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+.pd-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 40px;
+  width: 100%;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.pd-hero__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.pd-hero__cta--primary {
+  background: var(--brand-primary);
+  color: var(--text-on-accent);
+}
+
+.pd-hero__cta-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--icon-inverse);
+}
+
+.pd-hero__cta--secondary {
+  color: var(--text-primary);
+  outline: 1px solid var(--border-default);
+  outline-offset: -1px;
+}
+
+.pd-hero__highlights {
+  width: 100%;
+  padding-top: 72px;
+
+  @media (max-width: 1023px) {
+    padding-top: 56px;
+  }
+
+  @media (max-width: 479px) {
+    padding-top: 40px;
+  }
+}
+
+.pd-hero__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.pd-hero__highlight-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+  padding-top: 40px;
+
+  @media (max-width: 1023px) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.pd-highlight {
+  display: flex;
+  flex: 1 1 300px;
+  align-items: flex-start;
+  gap: 12px;
+
+  @media (max-width: 1023px) {
+    flex: 1 1 auto;
+  }
+}
+
+.pd-highlight__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--brand-primary);
+}
+
+.pd-highlight span {
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  text-align: left;
+}

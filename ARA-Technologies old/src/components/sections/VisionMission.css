@@ -1,0 +1,31 @@
+.vision-mission {
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--border-soft);
+}
+
+.vision-mission__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.vision-mission__col {
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+}
+
+.vision-mission__statement {
+  margin-top: var(--space-md);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+@media (max-width: 760px) {
+  .vision-mission__grid {
+    grid-template-columns: 1fr;
+  }
+}

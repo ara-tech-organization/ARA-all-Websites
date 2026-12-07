@@ -1,0 +1,82 @@
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--section-tint-navy);
+  padding: 80px 120px;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 64px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 48px 24px;
+  }
+}
+
+.contact-section__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      linear-gradient(var(--text-primary) 1px, transparent 1px),
+      linear-gradient(90deg, var(--text-primary) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -260px;
+    right: -300px;
+    width: 900px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 35, 42, 0.14), transparent 70%);
+
+    @media (max-width: 767px) {
+      width: 420px;
+      height: 340px;
+      top: -140px;
+      right: -160px;
+    }
+  }
+}
+
+.contact-section__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-section__split {
+  display: flex;
+  align-items: flex-start;
+  gap: 96px;
+
+  @media (max-width: 1023px) {
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  @media (max-width: 767px) {
+    gap: 40px;
+  }
+}
+
+.contact-section__split > :last-child {
+  flex: 1 1 54%;
+  min-width: 0;
+
+  @media (max-width: 1023px) {
+    width: 100%;
+    flex: none;
+  }
+}

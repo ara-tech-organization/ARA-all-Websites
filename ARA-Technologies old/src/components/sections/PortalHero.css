@@ -1,0 +1,225 @@
+.portal-hero-wrapper {
+  position: relative;
+}
+
+.portal-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 6rem;
+  
+  background: #e5e5e4;
+  color: var(--text-primary);
+}
+
+/* ---- Full-bleed video background. The mouse-scrub interaction (see
+   HeroVideo.jsx) tracks the pointer anywhere on the page, not just while
+   hovering the hero. ---- */
+.portal-hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep this within 0-100% -- object-position with object-fit:cover has
+     no meaningful range outside that; past it the browser clamps to a
+     single edge pixel of the video frame, which renders as a hard seam. */
+  object-position: -795% ;
+}
+
+/* A faint, uniform light wash over the whole video -- not a directional
+   scrim, just enough to soften/lighten it a touch. */
+.portal-hero__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.portal-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 760px;
+}
+
+.portal-hero__eyebrow {
+  margin-bottom: var(--space-2xs);
+}
+
+.portal-hero__headline {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+  min-height: 2.1em;
+  /* Black lead-in, red accent phrase -- see .portal-hero__headline-accent
+     and TwoToneHeadline in PortalHero.jsx. */
+  color: var(--text-primary);
+}
+
+.portal-hero__headline-accent {
+  color: var(--brand-primary);
+}
+
+/* Blinking type-cursor after the headline while it's still typing. */
+.portal-hero__cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 2px;
+  background: var(--brand-primary);
+  vertical-align: baseline;
+  animation: portal-cursor-blink 1s step-end infinite;
+}
+
+@keyframes portal-cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.portal-hero__body {
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+  text-align: justify;
+}
+
+/* ---- Pill CTAs: primary (solid brand) and outline (bordered) -- both
+   rounded-pill rather than the site's usual --radius-btn, a deliberate
+   variant just for this hero. ---- */
+.portal-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.portal-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.portal-hero__pill--primary {
+  background: var(--gradient-brand);
+  color: var(--c-white);
+  border: 1px solid transparent;
+}
+
+.portal-hero__pill--primary:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.portal-hero__pill--outline {
+  background: color-mix(in srgb, var(--bg-page) 70%, transparent);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(6px);
+}
+
+.portal-hero__pill--outline:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+/* Sized down from the site's usual stat-block scale and forced to one row
+   -- at this column's width the default clamp() wraps the 4th item. */
+.portal-hero__stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-md);
+  margin-top: var(--space-2xs);
+  padding-top: var(--space-sm);
+}
+
+.portal-hero__stats .stat-block {
+  min-width: 0;
+}
+
+.portal-hero__stats .stat-block__value {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+}
+
+.portal-hero__stats .stat-block__label {
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.portal-hero__scroll-cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  z-index: 2;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+}
+
+.portal-hero__scroll-cue span {
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 6px auto 0;
+  border-radius: 2px;
+  background: var(--brand-primary);
+  animation: portal-scroll-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes portal-scroll-cue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero__scroll-cue span,
+  .portal-hero__cursor {
+    animation: none;
+  }
+}
+
+/* ---- Reduced-motion / mobile fallback: same full-bleed video + left
+   composition, just without the pinned scroll parallax, typewriter or
+   scrub-driven video. ---- */
+.portal-hero--static {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  height: auto;
+  display: flex;
+  align-items: center;
+  padding-block: 8rem var(--space-2xl);
+  background: #e5e5e4;
+}
+
+@media (max-width: 900px) {
+  .portal-hero--static {
+    padding-block: 7rem var(--space-xl);
+  }
+
+  .portal-hero__headline {
+    font-size: clamp(2rem, 1.6rem + 3vw, 2.8rem);
+    max-width: 12ch;
+    min-height: 0;
+  }
+
+  .portal-hero__content {
+    max-width: 100%;
+  }
+}

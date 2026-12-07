@@ -1,0 +1,29 @@
+.product-showcase {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-showcase__count {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.product-showcase .live-card-grid {
+  margin-top: 1.5rem;
+}
+
+/* Render the (functional, tel:) CTA as a plain arrow-link rather than a
+   boxed button, matching the card grid's understated "Explore product" style. */
+.product-showcase__cta.btn {
+  margin-top: 1.4rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-primary);
+  box-shadow: none;
+}
+
+.product-showcase__cta.btn:hover {
+  box-shadow: none;
+}

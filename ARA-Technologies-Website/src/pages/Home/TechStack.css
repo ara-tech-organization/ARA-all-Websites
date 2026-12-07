@@ -1,0 +1,138 @@
+.tech-stack {
+  position: relative;
+  width: 100%;
+  padding: 120px;
+  background: var(--section-dark);
+  overflow: hidden;
+  box-sizing: border-box;
+
+  @media (max-width: 1024px) {
+    padding: 56px 20px;
+  }
+}
+
+.tech-stack__glow {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.tech-stack__glow--blue {
+  width: 640px;
+  height: 480px;
+  left: -180px;
+  top: -220px;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(20, 112, 190, 0.3) 0%,
+    rgba(20, 112, 190, 0.1) 58%,
+    rgba(20, 112, 190, 0) 100%
+  );
+}
+
+.tech-stack__glow--teal {
+  width: 560px;
+  height: 400px;
+  right: -220px;
+  top: 60px;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(12, 122, 147, 0.24) 0%,
+    rgba(12, 122, 147, 0.08) 58%,
+    rgba(12, 122, 147, 0) 100%
+  );
+}
+
+.tech-stack__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tech-stack__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.tech-stack__heading {
+  color: var(--text-inverse);
+  font-family: var(--font-heading-ui);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 46px;
+  text-align: left;
+}
+
+.tech-stack__subheading {
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  color: var(--text-inverse-secondary);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: left;
+}
+
+.tech-stack__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 56px;
+}
+
+.tech-column {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.tech-column__title {
+  color: var(--text-inverse);
+  font-family: var(--font-heading-ui);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  text-align: left;
+}
+
+.tech-column__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 15px 0 13px;
+  background: var(--bg-inverse-soft);
+  border-radius: 6px;
+  outline: 1px solid var(--border-inverse);
+  outline-offset: -1px;
+  box-sizing: border-box;
+}
+
+.tech-tag__icon {
+  width: 17px;
+  height: 17px;
+  color: var(--icon-inverse);
+  flex-shrink: 0;
+}
+
+.tech-tag__label {
+  color: var(--text-inverse);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  white-space: nowrap;
+}

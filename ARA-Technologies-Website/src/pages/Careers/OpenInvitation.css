@@ -1,0 +1,120 @@
+.open-invitation {
+  width: 100%;
+  background: var(--section-tint-red);
+  padding: 80px 120px;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 64px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 48px 24px;
+  }
+}
+
+.open-invitation__inner {
+  display: flex;
+  align-items: center;
+  gap: 96px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 1023px) {
+    gap: 48px;
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+.open-invitation__copy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.open-invitation__title {
+  width: 100%;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading-ui);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 46px;
+  letter-spacing: -0.57px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.48px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.39px;
+  }
+}
+
+.open-invitation__body {
+  width: 100%;
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: left;
+
+  @media (max-width: 767px) {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+.open-invitation__actions {
+  flex-shrink: 0;
+
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+.open-invitation__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  background: var(--brand-primary);
+  border-radius: 6px;
+  color: var(--text-on-accent);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+.open-invitation__btn-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--icon-inverse);
+}

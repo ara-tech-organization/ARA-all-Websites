@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b1220;
+  --color-ink-soft: #4b5566;
+  --color-paper: #ffffff;
+  --color-mist: #f6f8fb;
+  --color-line: #e6eaf1;
+
+  --color-brand-50: #fff8ec;
+  --color-brand-100: #feeed2;
+  --color-brand-200: #fed9a6;
+  --color-brand-300: #fdbe6e;
+  --color-brand-400: #fba43a;
+  --color-brand-500: #f7941d;
+  --color-brand-600: #e67a08;
+  --color-brand-700: #c05f06;
+  --color-brand-800: #954a08;
+  --color-brand-900: #783d0c;
+
+  --color-accent-50: #f2f0ff;
+  --color-accent-100: #e4e0ff;
+  --color-accent-200: #c9c1ff;
+  --color-accent-300: #a695ff;
+  --color-accent-400: #8267ff;
+  --color-accent-500: #6842ff;
+  --color-accent-600: #5729f0;
+  --color-accent-700: #481fc7;
+  --color-accent-800: #3b1c9e;
+  --color-accent-900: #311b7d;
+
+  --shadow-soft: 0 1px 2px rgba(11, 18, 32, 0.04), 0 8px 24px -8px rgba(11, 18, 32, 0.10);
+  --shadow-lift: 0 2px 4px rgba(11, 18, 32, 0.06), 0 20px 40px -12px rgba(11, 18, 32, 0.18);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

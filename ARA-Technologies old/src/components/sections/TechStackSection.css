@@ -1,0 +1,9 @@
+.tech-stack-section {
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+.tech-stack-section .container {
+  position: relative;
+  z-index: 1;
+}

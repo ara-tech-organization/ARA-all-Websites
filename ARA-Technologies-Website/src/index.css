@@ -1,0 +1,395 @@
+:root {
+  --bg-canvas: #fff;
+  --border-subtle: #e6e8ec;
+  --border-default: #d5d8de;
+  --text-primary: #0a0a0b;
+  --text-secondary: #5b5f66;
+  --text-tertiary: #6e747d;
+  --icon-primary: #0a0a0b;
+  --icon-secondary: #5b5f66;
+  --icon-inverse: #fff;
+  --brand-primary: #e1232a;
+  --text-on-accent: #fff;
+  --section-tint-navy: #f3f5fa;
+  --section-tint-purple: #ede6fe;
+  --section-tint-red: #fde1e3;
+  --section-light: #fff;
+
+  --text-accent: #e1232a;
+  --icon-accent: #e1232a;
+
+  --brand-secondary: #1470be;
+  --brand-secondary-light: #eff7fd;
+  --brand-tertiary: #7c3aed;
+  --brand-tertiary-light: #f6f2ff;
+  --brand-accent: #0c7a93;
+  --brand-accent-light: #ecfafd;
+  --brand-primary-light: #fef2f3;
+  --brand-teal: #147a4a;
+  --brand-teal-light: #ecfaf3;
+  --brand-warm: #b25a0f;
+  --brand-warm-light: #fef6ee;
+  --bg-muted: #f2f3f5;
+
+  --section-dark: #080d1a;
+  --bg-inverse: #080d1a;
+  --section-tint-blue: #dcedfb;
+  --section-tint-cyan: #d4f0f7;
+  --text-inverse: #fff;
+  --text-inverse-secondary: #b0b5bd;
+  --bg-inverse-soft: #0e1526;
+  --border-inverse: #172038;
+  --surface-tile-red: #2b111d;
+  --surface-tile-blue: #0a1d34;
+  --surface-tile-cyan: #0a2535;
+  --surface-tile-purple: #1b143c;
+  --icon-on-dark-red: #f0575c;
+  --icon-on-dark-blue: #4a9bdc;
+  --icon-on-dark-purple: #a78bfa;
+  --brand-accent-bright: #12a5c4;
+  --brand-whatsapp: #128c4a;
+
+  --font-ui: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-heading-ui: 'Geist', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 16px/145% var(--font-ui);
+  color-scheme: light;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Site-wide motion: heading scroll-reveal, card/tag hover polish, and    */
+/* a glowing shimmer sweep applied to every primary CTA button.           */
+/* ---------------------------------------------------------------------- */
+
+/* The "-card"/"-pill"/"-chip"/"-tag" family is matched two ways because   */
+/* React elements often render as "service-card service-card--secondary": */
+/* [class$='-X'] catches a lone/trailing class, [class*='-X '] catches one */
+/* followed by a modifier class. Together they act like a whole-token      */
+/* match without matching BEM children such as "service-card__title"      */
+/* (which has no space right after "-card"). */
+
+/* Reveal is opt-in via JS (see useScrollReveal): elements only start      */
+/* hidden once 'reveal-ready' lands on <html>, so content is never         */
+/* invisible if JS fails to run or hasn't hydrated yet. Covers whole       */
+/* <section> blocks (every page section, site-wide), the card/pill/chip/  */
+/* tag families used across every grid, each section's intro copy/CTA     */
+/* (__intro, __subhead(ing), __desc(ription), __body, __cta), and         */
+/* headings — which get their own distinct "pop" reveal below so a        */
+/* heading never reads as just another fading block. Add "reveal-exempt"  */
+/* to a <section> that's mostly one huge scrollable listing (e.g. a full  */
+/* filtered grid) — IntersectionObserver's threshold is a fraction of the */
+/* target's OWN height, so on a section many viewports tall that fraction */
+/* can never be satisfied and it would stay invisible forever; its cards  */
+/* already reveal individually, so the section itself doesn't need to.   */
+.reveal-ready section:not(.reveal-exempt),
+.reveal-ready [class$='-card'],
+.reveal-ready [class*='-card '],
+.reveal-ready [class$='-pill'],
+.reveal-ready [class*='-pill '],
+.reveal-ready [class$='-chip'],
+.reveal-ready [class*='-chip '],
+.reveal-ready [class$='-tag'],
+.reveal-ready [class*='-tag '],
+.reveal-ready [class*='__intro'],
+.reveal-ready [class*='__subhead'],
+.reveal-ready [class*='__desc'],
+.reveal-ready [class*='__body'],
+.reveal-ready [class$='__cta'],
+.reveal-ready [class*='__cta '] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal-ready section:not(.reveal-exempt) {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-ready [class*='__intro'],
+.reveal-ready [class*='__subhead'],
+.reveal-ready [class*='__desc'],
+.reveal-ready [class*='__body'],
+.reveal-ready [class$='__cta'],
+.reveal-ready [class*='__cta '] {
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.1s;
+}
+
+.reveal-ready section.is-visible,
+.reveal-ready [class$='-card'].is-visible,
+.reveal-ready [class*='-card '].is-visible,
+.reveal-ready [class$='-pill'].is-visible,
+.reveal-ready [class*='-pill '].is-visible,
+.reveal-ready [class$='-chip'].is-visible,
+.reveal-ready [class*='-chip '].is-visible,
+.reveal-ready [class$='-tag'].is-visible,
+.reveal-ready [class*='-tag '].is-visible,
+.reveal-ready [class*='__intro'].is-visible,
+.reveal-ready [class*='__subhead'].is-visible,
+.reveal-ready [class*='__desc'].is-visible,
+.reveal-ready [class*='__body'].is-visible,
+.reveal-ready [class$='__cta'].is-visible,
+.reveal-ready [class*='__cta '].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headings get a distinct "pop" reveal — a shorter rise paired with a subtle */
+/* scale-up and a back-out easing (slight overshoot), instead of the plain    */
+/* linear fade-up used everywhere else, so headings read as their own beat.   */
+.reveal-ready h1,
+.reveal-ready h2,
+.reveal-ready h3 {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition:
+    opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal-ready h1.is-visible,
+.reveal-ready h2.is-visible,
+.reveal-ready h3.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* The icon tile inside a card reveals as its own separate beat: it starts   */
+/* smaller and lower, then pops in first (no delay) while the card's own    */
+/* fade continues underneath — a small two-step cascade instead of the icon */
+/* just riding along flat with the card's opacity. */
+.reveal-ready [class$='-card'] [class$='__icon'],
+.reveal-ready [class*='-card '] [class$='__icon'] {
+  opacity: 0;
+  transform: translateY(14px) scale(0.85);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-ready [class$='-card'].is-visible [class$='__icon'],
+.reveal-ready [class*='-card '].is-visible [class$='__icon'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger reveal for items within the same grid, up to the 6th child */
+.reveal-ready [class$='-card']:nth-child(2),
+.reveal-ready [class*='-card ']:nth-child(2),
+.reveal-ready [class$='-pill']:nth-child(2),
+.reveal-ready [class*='-pill ']:nth-child(2),
+.reveal-ready [class$='-chip']:nth-child(2),
+.reveal-ready [class*='-chip ']:nth-child(2),
+.reveal-ready [class$='-tag']:nth-child(2),
+.reveal-ready [class*='-tag ']:nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+.reveal-ready [class$='-card']:nth-child(3),
+.reveal-ready [class*='-card ']:nth-child(3),
+.reveal-ready [class$='-pill']:nth-child(3),
+.reveal-ready [class*='-pill ']:nth-child(3),
+.reveal-ready [class$='-chip']:nth-child(3),
+.reveal-ready [class*='-chip ']:nth-child(3),
+.reveal-ready [class$='-tag']:nth-child(3),
+.reveal-ready [class*='-tag ']:nth-child(3) {
+  transition-delay: 0.12s;
+}
+
+.reveal-ready [class$='-card']:nth-child(4),
+.reveal-ready [class*='-card ']:nth-child(4),
+.reveal-ready [class$='-pill']:nth-child(4),
+.reveal-ready [class*='-pill ']:nth-child(4),
+.reveal-ready [class$='-chip']:nth-child(4),
+.reveal-ready [class*='-chip ']:nth-child(4),
+.reveal-ready [class$='-tag']:nth-child(4),
+.reveal-ready [class*='-tag ']:nth-child(4) {
+  transition-delay: 0.18s;
+}
+
+.reveal-ready [class$='-card']:nth-child(5),
+.reveal-ready [class*='-card ']:nth-child(5),
+.reveal-ready [class$='-pill']:nth-child(5),
+.reveal-ready [class*='-pill ']:nth-child(5),
+.reveal-ready [class$='-chip']:nth-child(5),
+.reveal-ready [class*='-chip ']:nth-child(5),
+.reveal-ready [class$='-tag']:nth-child(5),
+.reveal-ready [class*='-tag ']:nth-child(5) {
+  transition-delay: 0.24s;
+}
+
+.reveal-ready [class$='-card']:nth-child(6),
+.reveal-ready [class*='-card ']:nth-child(6),
+.reveal-ready [class$='-pill']:nth-child(6),
+.reveal-ready [class*='-pill ']:nth-child(6),
+.reveal-ready [class$='-chip']:nth-child(6),
+.reveal-ready [class*='-chip ']:nth-child(6),
+.reveal-ready [class$='-tag']:nth-child(6),
+.reveal-ready [class*='-tag ']:nth-child(6) {
+  transition-delay: 0.3s;
+}
+
+/* Hover polish for the "-card" family used across every service/feature grid */
+[class$='-card'],
+[class*='-card '] {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    outline-color 0.25s ease;
+}
+
+[class$='-card']:hover,
+[class*='-card ']:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 32px -14px rgba(10, 10, 11, 0.22);
+}
+
+/* Hover polish for pill/tag/chip style elements (industries, tech stack, etc.) */
+[class$='-pill']:hover,
+[class*='-pill ']:hover,
+[class$='-chip']:hover,
+[class*='-chip ']:hover,
+[class$='-tag']:hover,
+[class*='-tag ']:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+}
+
+[class$='-pill'],
+[class*='-pill '],
+[class$='-chip'],
+[class*='-chip '],
+[class$='-tag'],
+[class*='-tag '] {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    outline-color 0.2s ease;
+}
+
+/* Shimmer sweep for every primary CTA button site-wide, matching the reference */
+/* mechanism at adgrohairgloskincumbum.in: the button's own gradient fill slides */
+/* left-to-right on a loop via background-position, paired with a plain static  */
+/* shadow (no glow bloom, no overlay streak, no inset). */
+@keyframes cta-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+a[class*='--primary'],
+button[class*='--primary'],
+a.site-header__cta,
+a.site-header__drawer-cta,
+a.process__cta,
+a.about-hero__cta,
+a.open-invitation__btn,
+button.contact-form__submit {
+  position: relative;
+  background: linear-gradient(90deg, var(--brand-primary) 30%, var(--icon-on-dark-red) 50%, var(--brand-primary) 70%)
+    0 0 / 200% auto;
+  box-shadow: 0 4px 15px rgba(225, 35, 42, 0.3);
+  animation: cta-shimmer 2.2s linear infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a[class*='--primary']:hover,
+button[class*='--primary']:hover,
+a.site-header__cta:hover,
+a.site-header__drawer-cta:hover,
+a.process__cta:hover,
+a.about-hero__cta:hover,
+a.open-invitation__btn:hover,
+button.contact-form__submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(225, 35, 42, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready section,
+  .reveal-ready h1,
+  .reveal-ready h2,
+  .reveal-ready h3,
+  .reveal-ready [class$='-card'],
+  .reveal-ready [class*='-card '],
+  .reveal-ready [class$='-pill'],
+  .reveal-ready [class*='-pill '],
+  .reveal-ready [class$='-chip'],
+  .reveal-ready [class*='-chip '],
+  .reveal-ready [class$='-tag'],
+  .reveal-ready [class*='-tag '],
+  .reveal-ready [class$='-card'] [class$='__icon'],
+  .reveal-ready [class*='-card '] [class$='__icon'],
+  .reveal-ready [class*='__intro'],
+  .reveal-ready [class*='__subhead'],
+  .reveal-ready [class*='__desc'],
+  .reveal-ready [class*='__body'],
+  .reveal-ready [class$='__cta'],
+  .reveal-ready [class*='__cta '] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
+  }
+
+  a[class*='--primary'],
+  button[class*='--primary'],
+  a.site-header__cta,
+  a.site-header__drawer-cta,
+  a.process__cta,
+  a.about-hero__cta,
+  a.open-invitation__btn,
+  button.contact-form__submit {
+    animation: none;
+    box-shadow: 0 4px 15px rgba(225, 35, 42, 0.3);
+  }
+
+  [class$='-card'],
+  [class*='-card '],
+  [class$='-pill'],
+  [class*='-pill '],
+  [class$='-chip'],
+  [class*='-chip '],
+  [class$='-tag'],
+  [class*='-tag '] {
+    transition: none;
+  }
+}

@@ -1,0 +1,244 @@
+.services-grid-section {
+  width: 100%;
+  padding: 120px 120px;
+  background: var(--section-light);
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 88px 48px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 64px 24px;
+  }
+
+  @media (max-width: 479px) {
+    padding: 48px 20px;
+  }
+}
+
+.services-grid-section__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+
+  @media (max-width: 1023px) {
+    gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.service-detail-card {
+  position: relative;
+  scroll-margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 44px 40px 40px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  @media (max-width: 1023px) {
+    padding: 36px 28px 32px;
+  }
+
+  @media (max-width: 479px) {
+    padding: 32px 24px 28px;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--card-accent);
+  }
+}
+
+.service-detail-card--light {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.service-detail-card--dark {
+  background: var(--bg-inverse-soft);
+  border: 1px solid var(--border-inverse);
+}
+
+.service-detail-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.service-detail-card__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.service-detail-card__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.service-detail-card--light .service-detail-card__badge {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.service-detail-card--dark .service-detail-card__badge {
+  background: var(--bg-inverse-soft);
+  color: var(--text-inverse-secondary);
+}
+
+.service-detail-card__title {
+  width: 100%;
+  margin: 0;
+  padding-top: 22px;
+  font-family: var(--font-heading-ui);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: -0.28px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  @media (max-width: 479px) {
+    font-size: 22px;
+    line-height: 29px;
+  }
+}
+
+.service-detail-card--light .service-detail-card__title {
+  color: var(--text-primary);
+}
+
+.service-detail-card--dark .service-detail-card__title {
+  color: var(--text-inverse);
+}
+
+.service-detail-card__desc {
+  width: 100%;
+  margin: 0;
+  padding-top: 22px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  text-align: left;
+}
+
+.service-detail-card--light .service-detail-card__desc {
+  color: var(--text-secondary);
+}
+
+.service-detail-card--dark .service-detail-card__desc {
+  color: var(--text-inverse-secondary);
+}
+
+.service-detail-card__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 22px;
+}
+
+.service-detail-card--light .service-detail-card__divider {
+  background: var(--border-subtle);
+}
+
+.service-detail-card--dark .service-detail-card__divider {
+  background: var(--border-inverse);
+}
+
+.service-detail-card__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 22px 0 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    color: var(--card-tile-icon);
+  }
+
+  span {
+    flex: 1;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    text-align: left;
+  }
+}
+
+.service-detail-card--light .service-detail-card__bullets span {
+  color: var(--text-secondary);
+}
+
+.service-detail-card--dark .service-detail-card__bullets span {
+  color: var(--text-inverse-secondary);
+}
+
+.service-detail-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 26px;
+  color: var(--card-accent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: none;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}

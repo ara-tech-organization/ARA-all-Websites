@@ -1,0 +1,14 @@
+.hero {
+  padding: var(--section-y) 0;
+}
+
+.title {
+  font-size: var(--type-size-display);
+  line-height: var(--type-lh-display);
+  font-weight: 600;
+  letter-spacing: -1.28px;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: var(--stack-lg);
+}
+

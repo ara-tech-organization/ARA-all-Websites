@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ARA Discover Technologies</title>
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages: https://github.com/rafgraph/spa-github-pages
+      // GitHub Pages has no server-side rewrites, so a direct load or refresh on a
+      // client-side route (e.g. /ARA-Technologies-Latest/products) 404s because no
+      // matching file exists. This encodes the failed path into a query string and
+      // redirects to the app's root, where index.html's decoder script (see below)
+      // restores the real URL before React Router reads it.
+      //
+      // pathSegmentsToKeep = 1 because this is a project site served at
+      // /ARA-Technologies-Latest/ (must match vite.config.js's `base`), so only the
+      // route *after* that segment should be encoded into the query string.
+      var pathSegmentsToKeep = 1;
+
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash,
+      )
+    </script>
+  </head>
+  <body></body>
+</html>

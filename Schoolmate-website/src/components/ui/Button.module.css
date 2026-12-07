@@ -1,0 +1,132 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--type-size-body);
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lg {
+  padding: 14px 24px;
+}
+
+.md {
+  padding: 10px 20px;
+}
+
+/* Primary — Figma "06 — Buttons" (node 71:663) colors per state, with a
+   continuous shimmer running through the fill and a subtle lift on hover. */
+.primary {
+  position: relative;
+  background: linear-gradient(90deg, var(--bg-brand) 40%, #ff6b6b 50%, var(--bg-brand) 60%) 0 0 / 220% auto;
+  color: var(--text-on-brand);
+  animation: ctaShimmer 3.2s linear infinite;
+  transition: transform 0.2s ease;
+}
+
+.primary:hover {
+  background: linear-gradient(90deg, var(--bg-brand-hover) 40%, #ff6b6b 50%, var(--bg-brand-hover) 60%) 0 0 / 220% auto;
+  transform: translateY(-2px);
+}
+
+.primary:active {
+  background: linear-gradient(90deg, var(--bg-brand-pressed) 40%, #ff6b6b 50%, var(--bg-brand-pressed) 60%) 0 0 / 220% auto;
+  transform: translateY(0);
+}
+
+.primary.disabled,
+.primary:disabled {
+  background: var(--bg-muted);
+  color: var(--text-disabled);
+  animation: none;
+  cursor: not-allowed;
+}
+
+@keyframes ctaShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary {
+    animation: none;
+  }
+}
+
+/* Secondary */
+.secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.secondary:active {
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+}
+
+.secondary.disabled,
+.secondary:disabled {
+  background: var(--bg-page);
+  border-color: var(--border-subtle);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Ghost */
+.ghost {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.ghost:hover {
+  background: var(--bg-subtle);
+}
+
+.ghost:active {
+  background: var(--bg-muted);
+}
+
+.ghost.disabled,
+.ghost:disabled {
+  background: transparent;
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* On dark surfaces (CTA band, footer) */
+.onDark.primary {
+  color: var(--text-on-brand);
+}
+
+.onDark.secondary {
+  background: transparent;
+  color: var(--text-inverse);
+  border-color: var(--border-on-inverse-strong);
+}
+
+.onDark.secondary:hover {
+  background: var(--bg-inverse-hover);
+}
+
+.onDark.secondary:active {
+  background: var(--bg-inverse-subtle);
+}

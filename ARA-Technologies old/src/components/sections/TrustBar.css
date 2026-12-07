@@ -1,0 +1,62 @@
+.trust-bar {
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* ---- Physical overlap: rises up and covers the tail of the hero rather
+   than a plain cut/fade. Negative margin pulls it up; flat top edge +
+   opaque bg sell the "foreground panel sliding over" depth without a
+   card-like rounded lip. No shadow here -- it read as a visible diagonal
+   line/shape cast into the hero above rather than a soft lift. ---- */
+.trust-bar--overlap {
+  position: relative;
+  z-index: 5;
+  margin-top: -28px;
+  background: var(--brand-primary);
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .trust-bar--overlap {
+    margin-top: -16px;
+  }
+}
+
+.trust-bar__label {
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.trust-bar__label span {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Marquee.css fades the first/last items to transparent via a mask so the
+   scrolling row doesn't cut off hard at the edges -- scoped off here only
+   (not in Marquee.css itself, which ProjectsHero also uses) since it read
+   as an unwanted overlay on this row. */
+.trust-bar .marquee {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* --trust-bar--overlap sits on a solid brand-red background, so the
+   default muted-gray marquee text (tuned for a light bg) reads as
+   near-invisible here -- switch to white, scoped to this section only. */
+.trust-bar--overlap .trust-bar__label span {
+  color: var(--c-white);
+  opacity: 0.85;
+}
+
+.trust-bar--overlap .marquee__item {
+  color: var(--c-white);
+  opacity: 0.8;
+}
+
+.trust-bar--overlap .marquee__item:hover {
+  opacity: 1;
+  color: var(--c-white);
+}

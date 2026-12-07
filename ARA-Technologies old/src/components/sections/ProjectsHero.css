@@ -1,0 +1,41 @@
+.projects-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 9rem;
+  padding-bottom: var(--space-2xl);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.projects-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-hero__heading {
+  margin-top: var(--space-md);
+  max-width: 40rem;
+  font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.projects-hero__body {
+  margin-top: var(--space-md);
+  max-width: 42rem;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+
+.projects-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 700px) {
+  .projects-hero {
+    padding-top: 7.5rem;
+  }
+}

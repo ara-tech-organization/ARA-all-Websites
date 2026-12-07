@@ -1,0 +1,133 @@
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 46%;
+  min-width: 0;
+  max-width: 100%;
+
+  @media (max-width: 1023px) {
+    flex-basis: 100%;
+  }
+}
+
+.contact-info__title {
+  width: 100%;
+  margin: 0;
+  padding-top: 32px;
+  color: var(--text-primary);
+  font-family: var(--font-heading-ui);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 66px;
+  letter-spacing: -1.5px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 46px;
+    line-height: 52px;
+    letter-spacing: -1.15px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -0.85px;
+  }
+}
+
+.contact-info__intro {
+  width: 100%;
+  margin: 0;
+  padding-top: 24px;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+.contact-info__channels {
+  width: 100%;
+  padding-top: 56px;
+}
+
+.contact-info__rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.contact-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding-top: 40px;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.contact-channel__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--brand-primary-light);
+  border-radius: 6px;
+  color: var(--brand-primary);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.contact-channel__value {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.contact-channel__label {
+  color: var(--text-tertiary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.contact-channel__main {
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+a.contact-channel__label:hover,
+a.contact-channel__main:hover {
+  color: var(--brand-primary);
+}

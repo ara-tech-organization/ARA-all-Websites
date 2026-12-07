@@ -1,0 +1,198 @@
+@import "./tokens.css";
+@import "./reset.css";
+@import "./live-theme.css";
+
+html, body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  position: relative;
+  overflow-x: hidden;
+  padding-block: var(--space-2xl);
+}
+
+.section--tight {
+  padding-block: var(--space-xl);
+}
+
+.section--dark {
+  background: var(--gradient-dark);
+  color: var(--text-on-dark);
+}
+
+.section--soft {
+  background: var(--bg-soft);
+}
+
+.section--brand {
+  background: var(--gradient-brand);
+  color: var(--text-on-dark);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section--dark .eyebrow,
+.section--brand .eyebrow {
+  color: var(--c-blue-300);
+}
+
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Toggled on document.body by pages that mount <CursorSpotlight /> --
+   replaces the native pointer with the custom ring on fine-pointer,
+   motion-allowing devices only (see CursorSpotlight.jsx). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-primary) 35%, transparent);
+  color: var(--c-ink-900);
+}
+
+.service-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.service-highlights li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--text-muted-on-dark);
+  font-size: 0.95rem;
+}
+
+.service-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+}
+
+.service-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-soft);
+}
+
+.service-notes p {
+  color: var(--text-muted);
+  max-width: 68ch;
+  font-size: 1rem;
+}
+
+/* ---- Oversized watermark numerals — signature motif for the About / Services /
+   Projects redesign. Each usage sets its own size/position and, optionally,
+   --ghost-color / --ghost-opacity, plus a narrow-viewport override. ---- */
+.ghost-num {
+  position: absolute;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--ghost-color, var(--brand-primary));
+  opacity: var(--ghost-opacity, 0.07);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ---- Swiss-grid index numbering — small numeral label paired with an
+   .eyebrow, used by the About page's minimal redesign. ---- */
+.section-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.index-num {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* ---- Sonar ping — expanding, fading ring behind a status dot. Used on
+   "live"/active indicators (hero badge, divider nodes). ---- */
+@keyframes sonar-ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
