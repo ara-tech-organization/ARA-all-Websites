@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Logo from '../ui/Logo'
-import Button from '../ui/Button'
+import BookButton from '../ui/BookButton'
 import { NAV_LINKS } from '../../lib/site'
 
 export default function Navbar() {
@@ -31,21 +31,21 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? 'bg-white/85 backdrop-blur-lg shadow-soft' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled || open ? 'border-line bg-white/95 backdrop-blur-lg' : 'border-transparent bg-white/60 backdrop-blur'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 lg:px-8">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-5 px-6 xl:gap-8 py-1.5 lg:px-10">
         <Logo />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="mr-auto hidden items-center gap-1 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                `whitespace-nowrap rounded-full px-2.5 py-2 text-sm xl:px-4 font-medium transition-colors duration-200 ${
                   isActive ? 'text-brand-700' : 'text-ink-soft hover:text-ink'
                 }`
               }
@@ -56,9 +56,9 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button to="/contact" size="md">
+          <BookButton size="md" icon={false} className="whitespace-nowrap">
             Book a Free Demo
-          </Button>
+          </BookButton>
         </div>
 
         <button
@@ -97,9 +97,9 @@ export default function Navbar() {
                   {link.label}
                 </NavLink>
               ))}
-              <Button to="/contact" className="mt-2 justify-center">
+              <BookButton className="mt-2 justify-center">
                 Book a Free Demo
-              </Button>
+              </BookButton>
             </div>
           </motion.nav>
         )}

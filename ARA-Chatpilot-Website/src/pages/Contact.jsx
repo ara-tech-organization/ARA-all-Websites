@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { CalendarCheck, MessageCircle, Send, MapPin, Mail, Phone, Clock, CircleCheck } from 'lucide-react'
 import Seo from '../components/seo/Seo'
+import Rings from '../components/ui/Rings'
 import Container from '../components/ui/Container'
 import Button from '../components/ui/Button'
 import Eyebrow from '../components/ui/Eyebrow'
 import Reveal from '../components/ui/Reveal'
 import PageHero from '../components/ui/PageHero'
 import IconTile from '../components/ui/IconTile'
-import Faq from '../components/ui/Faq'
+import FaqSection from '../components/ui/FaqSection'
 import { SITE } from '../lib/site'
 import { faqSchema } from '../lib/schema'
 
@@ -60,12 +61,29 @@ const FIELDS = [
   { name: 'volume', label: 'Monthly WhatsApp Message Volume (approx.)', type: 'text', required: false },
 ]
 
+// public/contact.php is hosted separately because GitHub Pages cannot run PHP.
+const CONTACT_URL = import.meta.env.VITE_CONTACT_URL || 'https://discovertechnologies.co/api/contact.php'
+
 export default function Contact() {
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setSubmitted(true)
+    if (sending) return
+    setSending(true)
+    setError('')
+    try {
+      const response = await fetch(CONTACT_URL, { method: 'POST', body: new FormData(event.currentTarget) })
+      const result = await response.json().catch(() => null)
+      if (response.ok && result?.ok) setSubmitted(true)
+      else setError(result?.error || 'Your message could not be sent. Please try again.')
+    } catch {
+      setError('Your message could not be sent. Please check your connection and try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -81,20 +99,20 @@ export default function Contact() {
       <PageHero eyebrow="Contact" title="Let's Talk About Automating Your WhatsApp" />
 
       <section className="pb-24">
-        <Container>
-          <div className="grid gap-6 sm:grid-cols-3">
+        <Container size="7xl">
+          <div className="grid gap-4 md:grid-cols-3">
             {CHANNELS.map((channel, index) => (
               <Reveal key={channel.title} delay={index * 0.08}>
-                <div className="h-full rounded-2xl border border-line bg-white p-7">
+                <div className={`h-full rounded-3xl bg-gradient-to-br p-8 ${['from-sky to-[#e6edf9]', 'from-[#ffe9ad] to-gold', 'from-[#fff7e6] to-sand'][index]}`}>
                   <IconTile icon={channel.icon} tone={channel.tone} />
-                  <h2 className="mt-5 font-semibold text-ink">{channel.title}</h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{channel.body}</p>
+                  <h2 className="mt-8 text-2xl font-medium tracking-[-0.03em] text-ink">{channel.title}</h2>
+                  <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink/75">{channel.body}</p>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
             <Reveal className="rounded-3xl border border-line bg-white p-8 sm:p-10">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -107,7 +125,7 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <h2 className="text-xl font-semibold text-ink">Send Us a Message</h2>
+                  <h2 className="text-3xl font-medium tracking-[-0.035em] text-ink">Send Us a Message</h2>
                   <div className="grid gap-5 sm:grid-cols-2">
                     {FIELDS.map((field) => (
                       <div key={field.name} className={field.name === 'volume' ? 'sm:col-span-2' : ''}>
@@ -120,7 +138,7 @@ export default function Contact() {
                           name={field.name}
                           type={field.type}
                           required={field.required}
-                          className="mt-2 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-brand-400"
+                          className="mt-2 w-full rounded-xl border border-transparent bg-fog px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand-400"
                         />
                       </div>
                     ))}
@@ -134,41 +152,50 @@ export default function Contact() {
                       name="message"
                       required
                       rows={4}
-                      className="mt-2 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-brand-400"
+                      className="mt-2 w-full rounded-xl border border-transparent bg-fog px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand-400"
                     />
                   </div>
-                  <Button as="button" type="submit" variant="brand" size="lg" className="w-full sm:w-auto">
-                    Send Message
+                  {/* Spam trap: hidden from people, filled in by bots */}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                  {error && (
+                    <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                      {error} You can also email{' '}
+                      <a href={`mailto:${SITE.email}`} className="underline underline-offset-2">{SITE.email}</a>.
+                    </p>
+                  )}
+                  <Button as="button" type="submit" variant="brand" size="lg" className="w-full sm:w-auto" disabled={sending}>
+                    {sending ? 'Sending...' : 'Send Message'}
                   </Button>
                 </form>
               )}
             </Reveal>
 
-            <Reveal delay={0.1} className="rounded-3xl bg-ink p-8 text-white sm:p-10">
-              <Eyebrow tone="accent">Direct Line</Eyebrow>
-              <h2 className="mt-5 text-xl font-semibold">Reach ARA Technologies Directly</h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/60">
+            <Reveal delay={0.1} className="relative overflow-hidden rounded-3xl bg-night p-8 text-white sm:p-10">
+              <Rings className="absolute -bottom-32 -right-32 w-[640px] opacity-60" />
+              <Eyebrow tone="dark">Direct Line</Eyebrow>
+              <h2 className="mt-5 text-3xl font-medium tracking-[-0.035em]">Reach ARA Technologies Directly</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/80">
                 ARA ChatPilot is built and supported by ARA Technologies, based in Thanjavur and
                 available for calls, email, or in-person conversations for businesses across Tamil
                 Nadu.
               </p>
-              <ul className="mt-7 space-y-4 text-sm text-white/75">
+              <ul className="relative mt-7 space-y-4 text-sm text-white/75">
                 <li className="flex items-center gap-3">
-                  <Phone className="size-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <Phone className="size-4 shrink-0 text-gold" aria-hidden="true" />
                   Phone available on request
                 </li>
                 <li className="flex items-center gap-3">
-                  <Mail className="size-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <Mail className="size-4 shrink-0 text-gold" aria-hidden="true" />
                   <a href={`mailto:${SITE.email}`} className="hover:text-white">
                     {SITE.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <MapPin className="size-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <MapPin className="size-4 shrink-0 text-gold" aria-hidden="true" />
                   {SITE.location}
                 </li>
                 <li className="flex items-center gap-3">
-                  <Clock className="size-4 shrink-0 text-white/50" aria-hidden="true" />
+                  <Clock className="size-4 shrink-0 text-gold" aria-hidden="true" />
                   Business hours available on request
                 </li>
               </ul>
@@ -177,28 +204,12 @@ export default function Contact() {
         </Container>
       </section>
 
-      <section className="bg-mist py-24">
-        <Container size="3xl">
-          <div className="text-center">
-            <Reveal>
-              <Eyebrow>FAQ</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Frequently Asked Questions
-              </h2>
-            </Reveal>
-          </div>
-          <div className="mt-12">
-            <Faq items={FAQ_ITEMS} />
-          </div>
-        </Container>
-      </section>
+      <FaqSection items={FAQ_ITEMS} />
 
       <section className="py-20">
         <Container className="text-center">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-ink sm:text-3xl">Prefer to See It First?</h2>
+            <h2 className="display text-ink">Prefer to See It First?</h2>
             <p className="mx-auto mt-3 max-w-md text-ink-soft">
               Head back to explore what ARA ChatPilot can do before reaching out.
             </p>

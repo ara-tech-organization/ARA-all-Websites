@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import Container from '../components/ui/Container'
 import Reveal from '../components/ui/Reveal'
@@ -79,7 +80,7 @@ export default function PrivacyPolicy() {
       <section className="pb-24">
         <Container size="3xl">
           <Reveal>
-            <p className="text-sm text-ink-soft">Last updated: to be confirmed before publishing.</p>
+            <p className="text-sm text-ink-soft">Last updated: 7 December 2026.</p>
             <p className="mt-6 text-[0.95rem] leading-relaxed text-ink-soft">
               This Privacy Policy explains what information ARA ChatPilot, a product of ARA
               Technologies, collects when you use our Platform, how we use it, and the choices you
@@ -115,13 +116,13 @@ export default function PrivacyPolicy() {
             <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
               If you have questions about this Privacy Policy or how your data is handled, contact ARA
               Technologies through the{' '}
-              <a href="/contact" className="text-brand-700 underline underline-offset-2">
+              <Link to="/contact" className="text-brand-700 underline underline-offset-2">
                 contact page
-              </a>{' '}
+              </Link>{' '}
               or by emailing our support team. This Privacy Policy should be read alongside our{' '}
-              <a href="/terms-and-conditions" className="text-brand-700 underline underline-offset-2">
+              <Link to="/terms-and-conditions" className="text-brand-700 underline underline-offset-2">
                 Terms and Conditions
-              </a>
+              </Link>
               .
             </p>
           </Reveal>

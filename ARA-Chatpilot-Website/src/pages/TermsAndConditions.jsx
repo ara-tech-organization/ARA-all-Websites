@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import Container from '../components/ui/Container'
 import Reveal from '../components/ui/Reveal'
@@ -69,13 +70,13 @@ export default function TermsAndConditions() {
       <section className="pb-24">
         <Container size="3xl">
           <Reveal>
-            <p className="text-sm text-ink-soft">Last updated: to be confirmed before publishing.</p>
+            <p className="text-sm text-ink-soft">Last updated: 7 December 2026.</p>
             <p className="mt-6 text-[0.95rem] leading-relaxed text-ink-soft">
               These Terms and Conditions govern your use of ARA ChatPilot, a product of ARA
               Technologies. Please read them alongside our{' '}
-              <a href="/privacy-policy" className="text-brand-700 underline underline-offset-2">
+              <Link to="/privacy-policy" className="text-brand-700 underline underline-offset-2">
                 Privacy Policy
-              </a>
+              </Link>
               .
             </p>
           </Reveal>
@@ -89,12 +90,12 @@ export default function TermsAndConditions() {
                   {section.link && (
                     <>
                       {' '}
-                      <a
-                        href={section.link.to}
+                      <Link
+                        to={section.link.to}
                         className="text-brand-700 underline underline-offset-2"
                       >
                         {section.link.label}
-                      </a>
+                      </Link>
                     </>
                   )}
                 </p>
@@ -106,9 +107,9 @@ export default function TermsAndConditions() {
             <h2 className="text-xl font-semibold text-ink">Contact Us</h2>
             <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
               Questions about these Terms? Reach ARA Technologies through the{' '}
-              <a href="/contact" className="text-brand-700 underline underline-offset-2">
+              <Link to="/contact" className="text-brand-700 underline underline-offset-2">
                 contact page
-              </a>
+              </Link>
               .
             </p>
           </Reveal>

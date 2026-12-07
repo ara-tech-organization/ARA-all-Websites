@@ -6,7 +6,9 @@ export const SITE = {
   description:
     'ARA ChatPilot turns WhatsApp into a full customer engagement channel with an AI chatbot, bulk campaigns, contact management, and real-time analytics — all from one dashboard.',
   location: 'Thanjavur, Tamil Nadu, India',
-  email: 'hello@arachatpilot.com',
+  // WhatsApp number for bookings: country code + number, digits only (e.g. 91XXXXXXXXXX).
+  whatsapp: '918110015152',
+  email: 'aradiscovertechnologies@gmail.com',
   social: {
     twitter: 'https://twitter.com/arachatpilot',
     linkedin: 'https://www.linkedin.com/company/ara-technologies',
@@ -19,6 +21,7 @@ export const NAV_LINKS = [
   { label: 'Features', to: '/features' },
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'Use Cases', to: '/use-cases' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ]
@@ -28,13 +31,16 @@ export const FOOTER_LINKS = {
     { label: 'Features', to: '/features' },
     { label: 'How It Works', to: '/how-it-works' },
     { label: 'Use Cases', to: '/use-cases' },
+    { label: 'Pricing', to: '/pricing' },
   ],
   company: [
     { label: 'About Us', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ],
   legal: [
-    { label: 'Privacy Policy', to: '/privacy-policy' },
     { label: 'Terms and Conditions', to: '/terms-and-conditions' },
+    { label: 'Privacy Policy', to: '/privacy-policy' },
+    { label: 'Refund Policy', to: '/refund-policy' },
+    { label: 'Cancellation Policy', to: '/cancellation-policy' },
   ],
 }

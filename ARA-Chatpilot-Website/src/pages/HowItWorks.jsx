@@ -1,62 +1,51 @@
-import {
-  Link2,
-  BookOpen,
-  MessagesSquare,
-  Users,
-  Megaphone,
-  LineChart,
-  TrendingUp,
-  CalendarDays,
-  Wrench,
-} from 'lucide-react'
+import { Link2, BookOpen, MessagesSquare, Users, Megaphone, LineChart, TrendingUp, CalendarDays, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
+import StackCards from '../components/ui/StackCards'
 import Container from '../components/ui/Container'
 import Button from '../components/ui/Button'
-import Eyebrow from '../components/ui/Eyebrow'
 import Reveal from '../components/ui/Reveal'
 import PageHero from '../components/ui/PageHero'
-import { StaggerGroup, StaggerItem } from '../components/ui/Stagger'
 import IconTile from '../components/ui/IconTile'
-import Faq from '../components/ui/Faq'
+import FaqSection from '../components/ui/FaqSection'
 import CtaBanner from '../components/ui/CtaBanner'
 import { faqSchema, howToSchema } from '../lib/schema'
 
 const STEPS = [
   {
-    icon: Link2,
+    icon: Link2, visual: 'connect',
     title: 'Connect Your WhatsApp Business API Number',
     body: "Link your business's WhatsApp number to ARA ChatPilot through the WhatsApp Business API, the official channel Meta provides for businesses to message customers at scale. Our team guides you through verification and setup, so you don't need any prior technical experience to get connected.",
   },
   {
-    icon: BookOpen,
+    icon: BookOpen, visual: 'docs',
     title: 'Train Your AI Assistant With Your Knowledge Base',
     body: 'Before your AI WhatsApp chatbot can answer customer questions, it needs to know your business. Add your FAQs, product and service details, pricing information, and any other details customers commonly ask about. The more complete your Knowledge Base, the more accurate and useful your AI customer support WhatsApp assistant becomes.',
     callout:
       'Good habit to build early: Update your Knowledge Base whenever your products, services, or policies change, so your AI assistant never gives customers outdated information.',
   },
   {
-    icon: MessagesSquare,
+    icon: MessagesSquare, visual: 'chat',
     title: 'Let AI Handle Conversations, With Human Backup',
     body: 'Once trained, your AI assistant automatically replies to incoming messages, delivering 24/7 WhatsApp chatbot coverage even outside business hours. For questions that need a personal touch, human handover lets your team step into any conversation directly, so nothing complicated gets left to automation alone.',
   },
   {
-    icon: Users,
+    icon: Users, visual: 'segments',
     title: 'Organize Your Contacts',
     body: 'As customers message your business, they\'re automatically added to your centralized contact database, tracked as New, Engaged, Hot, or Lost based on their activity. Use WhatsApp customer segmentation to group contacts by behavior or interest, setting up your audience for more targeted campaigns later.',
   },
   {
-    icon: Megaphone,
+    icon: Megaphone, visual: 'broadcast',
     title: 'Create and Send WhatsApp Campaigns',
     body: "When you're ready to run a promotion or announcement, build a campaign using an approved WhatsApp template message, select your target audience or segment, and send. Whether it's a single broadcast or ongoing WhatsApp bulk messaging, campaigns can reach your entire list or a specific group in a few clicks.",
   },
   {
-    icon: LineChart,
+    icon: LineChart, visual: 'chart',
     title: 'Track Delivery, Reads, and Replies',
     body: 'After a campaign goes out, your dashboard shows delivery rate, read rate, reply rate, and total messages sent, so you know exactly how each campaign performed instead of wondering whether it worked.',
   },
   {
-    icon: TrendingUp,
+    icon: TrendingUp, visual: 'bars',
     title: 'Review Engagement and Grow',
     body: 'Check your customer engagement analytics regularly to see total contacts, new contacts, engaged and hot contacts, and your overall engagement percentage. Use these insights to refine your segments, adjust your campaign messaging, and identify which customers are ready for a follow-up.',
   },
@@ -130,6 +119,7 @@ export default function HowItWorks() {
       />
 
       <section className="pb-24">
+<<<<<<< HEAD
         <Container size="3xl">
           <div>
             {STEPS.map((step, index) => {
@@ -198,32 +188,47 @@ export default function HowItWorks() {
                 end.
               </p>
             </div>
-          </Reveal>
+=======
+        <Container>
+          <StackCards items={STEPS} heading="h2" showStep labels={STEPS.map((_, i) => `Step ${i + 1}`)} />
         </Container>
       </section>
 
       <section className="py-24">
-        <Container size="3xl">
-          <div className="text-center">
-            <Reveal>
-              <Eyebrow>FAQ</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Frequently Asked Questions
-              </h2>
-            </Reveal>
-          </div>
-          <div className="mt-12">
-            <Faq items={FAQ_ITEMS} />
-          </div>
-          <Reveal delay={0.1} className="mt-10 text-center">
-            <Button to="/features" variant="outline">
-              Explore All Features
-            </Button>
+        <Container size="7xl" className="grid gap-4 lg:grid-cols-2">
+          <Reveal className="rounded-3xl bg-gradient-to-br from-sky to-[#e6edf9] p-8 sm:p-12">
+            <IconTile icon={CalendarDays} tone="accent" size="lg" />
+            <h2 className="mt-8 text-3xl font-medium tracking-[-0.035em] text-ink">A Typical Week With ARA ChatPilot</h2>
+            <p className="mt-4 leading-relaxed text-ink/75">
+              Monday, review new contacts and engagement from the past week and update any segments
+              that need adjusting. Midweek, launch a campaign to a targeted segment using an approved
+              template, then monitor delivery and read rates as responses come in. Throughout the
+              week, let your AI assistant handle routine questions automatically, stepping in
+              personally only when a conversation needs it. At the end of the week, check your
+              dashboard for a quick read on overall performance.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="rounded-3xl bg-gradient-to-br from-[#ffe9ad] to-gold p-8 sm:p-12">
+            <IconTile icon={Wrench} tone="brand" size="lg" />
+            <h2 className="mt-8 text-3xl font-medium tracking-[-0.035em] text-ink">Built to Work Without a Technical Team</h2>
+            <p className="mt-4 leading-relaxed text-ink/75">
+              Every step above is designed to be managed by a business owner or support team, not a
+              developer. Template creation, campaign setup, AI training, and analytics are all handled
+              through straightforward dashboard screens, no coding or API knowledge required on your
+              end.
+            </p>
+>>>>>>> 093a10ef01d215d76242704db4d064943f73f7d1
           </Reveal>
         </Container>
       </section>
+
+      <FaqSection items={FAQ_ITEMS}>
+        <div className="mt-10 text-center">
+          <Button to="/features" variant="outline">
+            Explore All Features
+          </Button>
+        </div>
+      </FaqSection>
 
       <CtaBanner
         title="See This Workflow on Your Own WhatsApp Number"
