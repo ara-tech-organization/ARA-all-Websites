@@ -1,0 +1,3 @@
+# Netlify single-page app fallback — same purpose as public/.htaccess, which
+# covers Apache and most cPanel shared hosting.
+/*  /index.html  200
